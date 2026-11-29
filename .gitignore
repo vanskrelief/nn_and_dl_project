@@ -1,0 +1,8 @@
+# weights / data / runs
+*.pt
+*.zip
+data/
+runs/
+__pycache__/
+*.pyc
+.venv/

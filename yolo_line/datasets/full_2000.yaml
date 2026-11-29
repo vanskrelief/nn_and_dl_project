@@ -1,0 +1,18 @@
+path: .
+train: /data/MMD_baseline/ultralytics/cfg/datasets/splits/full_train_2000.txt
+val: /data/MMD_baseline/ultralytics/cfg/datasets/splits/multimodal_val_30.txt
+test: null
+channels: 7
+names:
+  0: person
+  1: boat
+  2: animal
+  3: seat
+  4: sign
+  5: bicycle
+  6: car
+  7: ball
+  8: light
+  9: garbage can
+  10: uav
+  11: tricycle
