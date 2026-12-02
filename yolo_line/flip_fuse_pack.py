@@ -34,25 +34,26 @@ def parse_args():
     p.add_argument("--conf", type=float, default=0.25)
     p.add_argument("--fuse-iou", type=float, default=0.75)
     p.add_argument("--device", default="0")
+    p.add_argument("--modality", default="visible", choices=["visible", "infrared"],
+                   help="input modality for single-modality models (7-channel models use visible)")
     return p.parse_args()
 
 
-def build_flipped_images():
-    """Create horizontally flipped copies of all three modalities, preserving dtype."""
-    for modality in ("visible", "infrared", "depth"):
-        src = TEST_ROOT / modality
-        dst = FLIP_ROOT / modality
-        dst.mkdir(parents=True, exist_ok=True)
-        for f in sorted(src.iterdir()):
-            if not f.is_file():
-                continue
-            out = dst / f.name
-            if out.exists():
-                continue
-            img = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
-            if img is None:
-                raise ValueError(f"cannot read {f}")
-            cv2.imwrite(str(out), cv2.flip(img, 1))
+def build_flipped_images(modality):
+    """Create horizontally flipped copies of one modality, preserving dtype."""
+    src = TEST_ROOT / modality
+    dst = FLIP_ROOT / modality
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src.iterdir()):
+        if not f.is_file():
+            continue
+        out = dst / f.name
+        if out.exists():
+            continue
+        img = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
+        if img is None:
+            raise ValueError(f"cannot read {f}")
+        cv2.imwrite(str(out), cv2.flip(img, 1))
 
 
 def xywhn_to_xyxy(boxes):
@@ -155,15 +156,16 @@ def main():
     if not weights.is_file():
         raise FileNotFoundError(f"checkpoint not found: {weights}")
 
-    print("building flipped copies of all 1000 test scenes ...")
-    build_flipped_images()
+    print(f"building flipped copies of the {args.modality} modality ...")
+    build_flipped_images(args.modality)
+    src_dir = TEST_ROOT / args.modality
 
     model = YOLO(str(weights))
     print("inferring original images ...")
-    res_a = model.predict(source=str(VISIBLE_SRC), imgsz=args.imgsz, device=args.device,
+    res_a = model.predict(source=str(src_dir), imgsz=args.imgsz, device=args.device,
                           augment=False, conf=args.conf, verbose=False)
     print("inferring flipped images ...")
-    res_b = model.predict(source=str(FLIP_ROOT / "visible"), imgsz=args.imgsz,
+    res_b = model.predict(source=str(FLIP_ROOT / args.modality), imgsz=args.imgsz,
                           device=args.device, augment=False, conf=args.conf, verbose=False)
 
     map_a = {Path(r.path).stem: r for r in res_a}
@@ -173,7 +175,7 @@ def main():
     labels = out_dir / "labels"
     labels.mkdir(parents=True, exist_ok=True)
 
-    stems = sorted(p.stem for p in VISIBLE_SRC.iterdir() if p.is_file())
+    stems = sorted(p.stem for p in src_dir.iterdir() if p.is_file())
     for stem in stems:
         a_xy, a_cf, a_cl = parse_boxes(map_a.get(stem))
         b_xy, b_cf, b_cl = parse_boxes(map_b.get(stem))

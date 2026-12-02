@@ -27,6 +27,9 @@ def parse_args():
     p.add_argument("--conf", type=float, default=0.25)
     p.add_argument("--iou", type=float, default=0.7, help="NMS IoU threshold")
     p.add_argument("--device", default="0")
+    p.add_argument("--src", default="data/Test1000/visible",
+                   help="image folder to infer (relative to ROOT); e.g. runs/flip_test/visible "
+                        "or data/Test1000/infrared for the IR-only model")
     return p.parse_args()
 
 
@@ -63,7 +66,12 @@ def main():
         raise FileNotFoundError(f"checkpoint not found: {weights}")
 
     model = YOLO(str(weights))
-    for _ in model(source=str(TEST_SRC), stream=True, imgsz=args.imgsz, device=args.device,
+    src = Path(args.src)
+    if not src.is_absolute():
+        src = ROOT / args.src
+    if not src.is_dir():
+        raise FileNotFoundError(f"source folder not found: {src}")
+    for _ in model(source=str(src), stream=True, imgsz=args.imgsz, device=args.device,
                    augment=False,
                    project=str(ROOT / "runs/detect"), name=args.out_name,
                    exist_ok=True, save=False, save_txt=True, save_conf=True,
@@ -72,7 +80,7 @@ def main():
 
     save_dir = Path(model.predictor.save_dir)
     labels = save_dir / "labels"
-    src_stems = {p.stem for p in TEST_SRC.iterdir() if p.is_file()}
+    src_stems = {p.stem for p in src.iterdir() if p.is_file()}
     txts, issues, over100 = validate(labels, src_stems)
 
     result_zip = save_dir / "results.zip"

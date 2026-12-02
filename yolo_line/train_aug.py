@@ -50,7 +50,37 @@ def parse_args():
     p.add_argument("--close-mosaic", type=int, default=10,
                    help="disable mosaic/mixup/cutmix for the last N epochs")
     p.add_argument("--no-pretrained", action="store_true")
+    # --- Stage F additions (all default to the proven recipe) ---
+    p.add_argument("--seed", type=int, default=0, help="training seed (seed ensembling)")
+    p.add_argument("--mosaic", type=float, default=1.0, help="mosaic probability (0 for SWA fine-tune)")
+    p.add_argument("--lr0", type=float, default=None, help="override initial LR (default: cfg 6.25e-4)")
+    p.add_argument("--lrf", type=float, default=None, help="override final-LR fraction (1.0 = constant LR)")
+    p.add_argument("--warmup-epochs", type=float, default=None, help="override warm-up epochs (0 for SWA fine-tune)")
+    p.add_argument("--optimizer", default=None,
+                   help="explicit optimizer (SGD/Adam/AdamW...). NOTE ultralytics default 'auto' "
+                        "IGNORES --lr0 (<10k iters -> AdamW at 0.002*5/(4+nc)); pass AdamW/SGD to make --lr0 effective")
+    p.add_argument("--resume-from", default=None,
+                   help="start from this checkpoint (e.g. runs/.../last.pt) for a low-LR fine-tune; "
+                        "skips the yaml + partial_load path")
     return p.parse_args()
+
+
+def partial_load(model, weights):
+    """Load every tensor whose name and shape match; keep the rest random.
+
+    Accepts a normal ultralytics checkpoint or a flat {'model': state_dict} file
+    (e.g. converted from YOLOE weights whose classes this ultralytics lacks).
+    """
+    import torch
+    ck = torch.load(str(weights), map_location="cpu")
+    if isinstance(ck, dict) and isinstance(ck.get("model"), dict):
+        csd = {k: v.float() for k, v in ck["model"].items()}
+        sd = model.model.state_dict()
+        matched = {k: v for k, v in csd.items() if k in sd and v.shape == sd[k].shape}
+        model.model.load_state_dict(matched, strict=False)
+        print(f"Transferred {len(matched)}/{len(sd)} items from flat weights {weights.name}")
+    else:
+        model.load(str(weights))
 
 
 def main():
@@ -66,21 +96,30 @@ def main():
             f"choose a new --run-name or delete the old folder"
         )
 
-    model_cfg = ROOT / "ultralytics/cfg/models/multimodal" / args.model
-    if not model_cfg.is_file():
-        # ultralytics strips the trailing scale letter (yolo11m -> yolo11) when resolving
-        base_cfg = model_cfg.with_name(re.sub(r"([nslmx])(\.yaml)$", r"\2", model_cfg.name))
-        if not base_cfg.is_file():
-            raise FileNotFoundError(f"model yaml not found: {model_cfg} (nor {base_cfg})")
-    pretrained = ROOT / args.pretrained
+    if args.resume_from:
+        resume_ckpt = Path(args.resume_from)
+        if not resume_ckpt.is_absolute():
+            resume_ckpt = ROOT / args.resume_from
+        if not resume_ckpt.is_file():
+            raise FileNotFoundError(f"resume checkpoint not found: {resume_ckpt}")
+        model = YOLO(str(resume_ckpt))  # continues from the stored EMA weights
+        pretrained = resume_ckpt
+    else:
+        model_cfg = ROOT / "ultralytics/cfg/models/multimodal" / args.model
+        if not model_cfg.is_file():
+            # ultralytics strips the trailing scale letter (yolo11m -> yolo11) when resolving
+            base_cfg = model_cfg.with_name(re.sub(r"([nslmx])(\.yaml)$", r"\2", model_cfg.name))
+            if not base_cfg.is_file():
+                raise FileNotFoundError(f"model yaml not found: {model_cfg} (nor {base_cfg})")
+        pretrained = ROOT / args.pretrained
 
-    model = YOLO(str(model_cfg))
-    if not args.no_pretrained:
-        if not pretrained.is_file():
-            raise FileNotFoundError(f"pretrained weights missing: {pretrained}")
-        model.load(str(pretrained))  # fusion layer and 12-class head stay random
+        model = YOLO(str(model_cfg))
+        if not args.no_pretrained:
+            if not pretrained.is_file():
+                raise FileNotFoundError(f"pretrained weights missing: {pretrained}")
+            partial_load(model, pretrained)  # fusion layer and 12-class head stay random
     n_params = sum(x.numel() for x in model.model.parameters())
-    print(f"model={model_cfg.name} params={n_params/1e6:.2f}M pretrained={pretrained.name}")
+    print(f"params={n_params/1e6:.2f}M init={pretrained.name if hasattr(pretrained, 'name') else pretrained}")
 
     train_kwargs = dict(
         data=str(data_yaml),
@@ -102,11 +141,19 @@ def main():
         mixup=args.mixup,
         cutmix=args.cutmix,
         multi_scale=args.multi_scale,
+        mosaic=args.mosaic,
+        seed=args.seed,
     )
+    # Optional LR overrides (only when explicitly given, so older runs stay reproducible)
+    for key, val in (("lr0", args.lr0), ("lrf", args.lrf), ("warmup_epochs", args.warmup_epochs),
+                     ("optimizer", args.optimizer)):
+        if val is not None:
+            train_kwargs[key] = val
     print("train config:", {k: v for k, v in train_kwargs.items()
                             if k in {"name", "epochs", "imgsz", "batch",
-                                     "mixup", "cutmix", "multi_scale", "close_mosaic",
-                                     "weight_decay", "patience", "save_period"}})
+                                     "mixup", "cutmix", "multi_scale", "mosaic", "close_mosaic",
+                                     "weight_decay", "patience", "save_period", "seed",
+                                     "lr0", "lrf", "warmup_epochs", "optimizer"}})
     model.train(**train_kwargs)
 
 

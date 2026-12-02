@@ -1,0 +1,6 @@
+[all] images=300  mAP50=0.7183  mAP50-95=0.4694  mAP75=0.4933
+  person=0.493  boat=0.296  animal=0.527  seat=0.684  sign=0.351  bicycle=0.365  car=0.495  ball=0.287  light=0.516  garbage can=0.535  uav=0.588  tricycle=0.496
+[png] images=278  mAP50=0.6768  mAP50-95=0.4551  mAP75=0.4753
+  person=0.491  boat=0.296  animal=0.527  seat=0.677  sign=0.339  bicycle=0.365  car=0.493  ball=0.288  light=0.507  garbage can=0.535  uav=0.448  tricycle=0.496
+[jpg] images=22  mAP50=0.9591  mAP50-95=0.6535  mAP75=0.7544
+  person=0.613  boat=0.654  animal=0.654  seat=0.810  sign=0.640  bicycle=0.654  car=0.540  ball=0.654  light=0.722  garbage can=0.654  uav=0.596  tricycle=0.654

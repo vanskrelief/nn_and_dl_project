@@ -1,0 +1,50 @@
+diff --git a/ultralytics/data/multimodal.py b/ultralytics/data/multimodal.py
+index e1178b7..9cc70cc 100644
+--- a/ultralytics/data/multimodal.py
++++ b/ultralytics/data/multimodal.py
+@@ -1,10 +1,34 @@
+ """Read spatially aligned visible, infrared, and depth images consistently."""
+ 
++import os
+ from pathlib import Path
+ 
+ import cv2
+ import numpy as np
+ 
++# Depth encoding switch (read once per process):
++#   "legacy"    - original behaviour: uint16 mm >> 8 (0.3-20 m -> 1..78); JPG depth stays
++#                 as shipped (per-image min-max 0..255). The two formats are inconsistent.
++#   "relative"  - unified per-image relative depth for BOTH formats: valid pixels are
++#                 robustly normalised (p2..p98 -> 1..255), invalid pixels (raw 0) stay 0.
++DEPTH_ENCODING = os.environ.get("MMD_DEPTH_ENCODING", "legacy").lower()
++
++
++def _encode_depth_relative(image):
++    """Map a raw 2-D depth map (0 = invalid) to uint8: invalid -> 0, valid p2..p98 -> 1..255."""
++    d = image.astype(np.float32)
++    valid = d > 0
++    n_valid = int(valid.sum())
++    if n_valid < 64:
++        return np.zeros(d.shape, np.uint8)
++    v = d[valid]
++    lo, hi = np.percentile(v, [2, 98])
++    if hi - lo < 1e-3:  # (nearly) flat scene: keep validity only
++        return np.where(valid, 128, 0).astype(np.uint8)
++    out = np.clip((d - lo) / (hi - lo), 0.0, 1.0)
++    out = np.where(valid, 1.0 + out * 254.0, 0.0)
++    return out.astype(np.uint8)
++
+ 
+ def read_three_modal_image(filename):
+     """Load aligned RGB, infrared, and depth data as a seven-channel uint8 image."""
+@@ -32,7 +56,9 @@ def read_three_modal_image(filename):
+                 image = cv2.cvtColor(image, cv2.COLOR_BGRA2GRAY)
+             elif image.ndim != 2:
+                 raise ValueError(f"Unsupported depth image shape {image.shape}: {path}")
+-            if image.dtype != np.uint8:
++            if DEPTH_ENCODING == "relative":
++                image = _encode_depth_relative(image)
++            elif image.dtype != np.uint8:
+                 if image.dtype == np.uint16:
+                     # Convert in place to avoid a full-resolution float32 temporary array.
+                     np.right_shift(image, 8, out=image)

@@ -1,0 +1,242 @@
+models=3 images=2000 gt_boxes=14417
+uncovered GT (no pred any class IoU>=0.3): 346 (2.40%)
+class-conflict GT (>=2 strong preds, other class): 5 (0.03%)
+loose GT (>=2 same-class strong preds, meanIoU<0.6): 74 (0.51%)
+missing-annotation candidates (conf>=0.6 + cross-model confirm, no GT): 138
+
+class            gt uncovered conflict  loose missing
+person         5499       217        2     38      31
+boat            135         2        0      0       2
+animal         3061        25        1     11      17
+seat            621        12        0      0       2
+sign            809        16        0      2      23
+bicycle         666        12        1      3       9
+car            1571        22        0      8      37
+ball             89        12        0      0       0
+light          1455        16        0      9      16
+garbage can     282         8        0      1       1
+uav             204         4        0      2       0
+tricycle         25         0        1      0       0
+
+== MISSING candidates ==
+000003_002_00000178: pred bicycle conf=0.68 box=[0.797, 0.31, 0.073, 0.107] confirmed_by=1
+000003_030_00000082: pred car conf=0.62 box=[0.015, 0.286, 0.03, 0.131] confirmed_by=1
+000003_080_00000307: pred person conf=0.66 box=[0.985, 0.606, 0.03, 0.388] confirmed_by=1
+000003_080_00000409: pred person conf=0.70 box=[0.985, 0.604, 0.03, 0.389] confirmed_by=1
+000004_010_00000199: pred light conf=0.72 box=[0.778, 0.427, 0.015, 0.06] confirmed_by=1
+000005_003_00000181: pred bicycle conf=0.66 box=[0.011, 0.213, 0.023, 0.046] confirmed_by=2
+000005_019_00000105: pred person conf=0.61 box=[0.992, 0.8, 0.015, 0.057] confirmed_by=1
+000005_027_00000001: pred bicycle conf=0.74 box=[0.161, 0.439, 0.028, 0.041] confirmed_by=1
+000005_027_00000247: pred bicycle conf=0.63 box=[0.034, 0.56, 0.027, 0.045] confirmed_by=2
+000005_027_00000493: pred person conf=0.73 box=[0.777, 0.537, 0.022, 0.076] confirmed_by=1
+000005_032_00000001: pred sign conf=0.80 box=[0.696, 0.036, 0.081, 0.073] confirmed_by=1
+000005_032_00000205: pred bicycle conf=0.60 box=[0.958, 0.518, 0.031, 0.038] confirmed_by=1
+000006_002_00000001: pred animal conf=0.74 box=[0.374, 0.379, 0.021, 0.057] confirmed_by=2
+000006_002_00000001: pred animal conf=0.71 box=[0.423, 0.496, 0.019, 0.044] confirmed_by=2
+000006_002_00000001: pred animal conf=0.64 box=[0.351, 0.371, 0.019, 0.061] confirmed_by=2
+000006_002_00000001: pred animal conf=0.61 box=[0.368, 0.49, 0.02, 0.057] confirmed_by=1
+000006_002_00000001: pred animal conf=0.61 box=[0.476, 0.595, 0.028, 0.084] confirmed_by=1
+000006_002_00000102: pred animal conf=0.71 box=[0.325, 0.102, 0.02, 0.06] confirmed_by=1
+000007_007_00000038: pred sign conf=0.79 box=[0.925, 0.478, 0.034, 0.037] confirmed_by=2
+000007_007_00000038: pred bicycle conf=0.72 box=[0.151, 0.616, 0.042, 0.057] confirmed_by=2
+000007_007_00000038: pred sign conf=0.67 box=[0.217, 0.433, 0.035, 0.064] confirmed_by=2
+000008_003_00000352: pred person conf=0.77 box=[0.877, 0.283, 0.025, 0.082] confirmed_by=2
+000008_004_00000167: pred person conf=0.77 box=[0.729, 0.421, 0.03, 0.127] confirmed_by=2
+000008_004_00000665: pred light conf=0.76 box=[0.112, 0.125, 0.018, 0.067] confirmed_by=2
+000008_021_00000415: pred animal conf=0.65 box=[0.392, 0.475, 0.041, 0.069] confirmed_by=1
+000011_002_00000001: pred car conf=0.65 box=[0.994, 0.249, 0.013, 0.038] confirmed_by=1
+000013_030_00000001: pred sign conf=0.77 box=[0.425, 0.125, 0.015, 0.072] confirmed_by=2
+000013_046_00000001: pred animal conf=0.79 box=[0.286, 0.369, 0.028, 0.043] confirmed_by=1
+000014_026_00000064: pred sign conf=0.76 box=[0.273, 0.086, 0.033, 0.065] confirmed_by=2
+000016_033_00000208: pred person conf=0.65 box=[0.951, 0.099, 0.042, 0.197] confirmed_by=1
+000017_020_00000214: pred light conf=0.81 box=[0.695, 0.316, 0.052, 0.409] confirmed_by=2
+000021_001_00000199: pred car conf=0.61 box=[0.99, 0.677, 0.02, 0.042] confirmed_by=2
+000021_003_00000001: pred sign conf=0.67 box=[0.802, 0.429, 0.06, 0.075] confirmed_by=2
+000021_003_00000001: pred sign conf=0.66 box=[0.726, 0.429, 0.055, 0.084] confirmed_by=2
+000021_003_00000091: pred sign conf=0.79 box=[0.795, 0.444, 0.061, 0.072] confirmed_by=2
+000021_003_00000091: pred sign conf=0.64 box=[0.719, 0.444, 0.055, 0.084] confirmed_by=2
+000021_007_00000137: pred sign conf=0.84 box=[0.551, 0.528, 0.05, 0.091] confirmed_by=2
+000021_007_00000137: pred light conf=0.61 box=[0.723, 0.469, 0.085, 0.305] confirmed_by=2
+000021_014_00000261: pred light conf=0.60 box=[0.173, 0.477, 0.039, 0.324] confirmed_by=1
+000021_015_00000001: pred light conf=0.67 box=[0.888, 0.577, 0.03, 0.254] confirmed_by=2
+000021_020_00000131: pred sign conf=0.76 box=[0.063, 0.614, 0.092, 0.185] confirmed_by=2
+000021_020_00000131: pred sign conf=0.71 box=[0.33, 0.743, 0.086, 0.123] confirmed_by=2
+000021_024_00000085: pred light conf=0.72 box=[0.285, 0.44, 0.025, 0.227] confirmed_by=2
+000021_024_00000085: pred light conf=0.69 box=[0.85, 0.444, 0.028, 0.245] confirmed_by=2
+000037: pred bicycle conf=0.87 box=[0.126, 0.459, 0.056, 0.143] confirmed_by=2
+000040: pred person conf=0.71 box=[0.155, 0.482, 0.015, 0.071] confirmed_by=2
+000173: pred sign conf=0.77 box=[0.574, 0.61, 0.071, 0.334] confirmed_by=2
+000279: pred animal conf=0.82 box=[0.539, 0.569, 0.11, 0.138] confirmed_by=2
+000735: pred sign conf=0.75 box=[0.044, 0.25, 0.087, 0.501] confirmed_by=1
+001122: pred car conf=0.82 box=[0.409, 0.475, 0.048, 0.076] confirmed_by=2
+001123: pred person conf=0.71 box=[0.467, 0.473, 0.016, 0.063] confirmed_by=1
+001123: pred light conf=0.63 box=[0.158, 0.497, 0.034, 0.191] confirmed_by=2
+001164: pred sign conf=0.65 box=[0.681, 0.439, 0.028, 0.048] confirmed_by=2
+001257: pred car conf=0.63 box=[0.357, 0.662, 0.031, 0.043] confirmed_by=2
+001260: pred car conf=0.64 box=[0.357, 0.662, 0.032, 0.044] confirmed_by=2
+001275: pred car conf=0.76 box=[0.695, 0.67, 0.034, 0.043] confirmed_by=2
+001341: pred animal conf=0.67 box=[0.535, 0.48, 0.026, 0.037] confirmed_by=2
+001367: pred animal conf=0.66 box=[0.359, 0.967, 0.108, 0.067] confirmed_by=2
+001431: pred animal conf=0.67 box=[0.338, 0.574, 0.033, 0.069] confirmed_by=1
+001431: pred animal conf=0.65 box=[0.011, 0.59, 0.022, 0.121] confirmed_by=2
+001466: pred car conf=0.64 box=[0.719, 0.667, 0.042, 0.052] confirmed_by=1
+001651: pred car conf=0.79 box=[0.012, 0.696, 0.025, 0.051] confirmed_by=2
+001651: pred car conf=0.68 box=[0.361, 0.677, 0.035, 0.045] confirmed_by=1
+001655: pred car conf=0.76 box=[0.013, 0.696, 0.025, 0.051] confirmed_by=2
+001667: pred car conf=0.80 box=[0.013, 0.696, 0.025, 0.051] confirmed_by=2
+001674: pred car conf=0.71 box=[0.013, 0.696, 0.025, 0.054] confirmed_by=2
+001677: pred car conf=0.73 box=[0.013, 0.696, 0.025, 0.051] confirmed_by=2
+001678: pred car conf=0.67 box=[0.013, 0.697, 0.025, 0.053] confirmed_by=1
+001683: pred car conf=0.71 box=[0.013, 0.696, 0.026, 0.056] confirmed_by=1
+001683: pred car conf=0.63 box=[0.434, 0.671, 0.041, 0.052] confirmed_by=2
+001685: pred car conf=0.62 box=[0.013, 0.697, 0.026, 0.056] confirmed_by=2
+001685: pred car conf=0.62 box=[0.434, 0.672, 0.042, 0.052] confirmed_by=2
+001686: pred car conf=0.70 box=[0.49, 0.69, 0.038, 0.05] confirmed_by=1
+001707: pred car conf=0.66 box=[0.491, 0.69, 0.035, 0.047] confirmed_by=2
+001710: pred car conf=0.61 box=[0.467, 0.694, 0.034, 0.04] confirmed_by=2
+001728: pred car conf=0.70 box=[0.466, 0.695, 0.038, 0.038] confirmed_by=2
+001737: pred car conf=0.64 box=[0.464, 0.698, 0.034, 0.042] confirmed_by=2
+001897: pred car conf=0.70 box=[0.359, 0.678, 0.031, 0.043] confirmed_by=2
+001902: pred car conf=0.63 box=[0.31, 0.678, 0.028, 0.041] confirmed_by=1
+001902: pred car conf=0.63 box=[0.438, 0.674, 0.036, 0.047] confirmed_by=1
+001910: pred person conf=0.61 box=[0.019, 0.462, 0.037, 0.721] confirmed_by=1
+001918: pred car conf=0.76 box=[0.011, 0.696, 0.022, 0.042] confirmed_by=1
+001924: pred car conf=0.74 box=[0.011, 0.696, 0.023, 0.041] confirmed_by=2
+001927: pred car conf=0.71 box=[0.012, 0.696, 0.023, 0.042] confirmed_by=1
+001930: pred car conf=0.65 box=[0.011, 0.696, 0.023, 0.043] confirmed_by=1
+001965: pred car conf=0.63 box=[0.385, 0.73, 0.038, 0.04] confirmed_by=1
+001967: pred car conf=0.69 box=[0.589, 0.719, 0.039, 0.036] confirmed_by=2
+001971: pred car conf=0.74 box=[0.625, 0.719, 0.048, 0.04] confirmed_by=2
+002005: pred car conf=0.62 box=[0.587, 0.723, 0.046, 0.038] confirmed_by=2
+002630: pred sign conf=0.65 box=[0.845, 0.291, 0.033, 0.062] confirmed_by=1
+002633: pred light conf=0.70 box=[0.911, 0.228, 0.06, 0.222] confirmed_by=1
+002677: pred light conf=0.78 box=[0.188, 0.336, 0.113, 0.67] confirmed_by=2
+002687: pred person conf=0.88 box=[0.937, 0.574, 0.073, 0.269] confirmed_by=2
+002693: pred person conf=0.63 box=[0.952, 0.605, 0.047, 0.273] confirmed_by=1
+002704: pred person conf=0.69 box=[0.955, 0.481, 0.018, 0.098] confirmed_by=1
+002704: pred person conf=0.64 box=[0.916, 0.528, 0.034, 0.198] confirmed_by=1
+002707: pred person conf=0.80 box=[0.975, 0.517, 0.049, 0.236] confirmed_by=2
+002709: pred person conf=0.85 box=[0.951, 0.555, 0.063, 0.222] confirmed_by=2
+002744: pred person conf=0.73 box=[0.923, 0.541, 0.016, 0.088] confirmed_by=2
+002750: pred sign conf=0.66 box=[0.989, 0.099, 0.021, 0.077] confirmed_by=1
+002762: pred person conf=0.78 box=[0.987, 0.886, 0.025, 0.112] confirmed_by=1
+002912: pred person conf=0.60 box=[0.97, 0.306, 0.012, 0.046] confirmed_by=1
+002953: pred person conf=0.79 box=[0.662, 0.976, 0.023, 0.049] confirmed_by=2
+002953: pred person conf=0.79 box=[0.463, 0.974, 0.024, 0.052] confirmed_by=2
+002953: pred person conf=0.61 box=[0.572, 0.979, 0.018, 0.043] confirmed_by=1
+002965: pred garbage can conf=0.84 box=[0.91, 0.901, 0.05, 0.117] confirmed_by=1
+002976: pred bicycle conf=0.62 box=[0.73, 0.188, 0.025, 0.06] confirmed_by=1
+003244: pred sign conf=0.93 box=[0.131, 0.872, 0.193, 0.255] confirmed_by=2
+003265: pred boat conf=0.75 box=[0.402, 0.484, 0.168, 0.141] confirmed_by=1
+003457: pred person conf=0.62 box=[0.867, 0.239, 0.043, 0.135] confirmed_by=2
+003642: pred animal conf=0.74 box=[0.055, 0.329, 0.06, 0.079] confirmed_by=2
+003647: pred animal conf=0.66 box=[0.018, 0.115, 0.035, 0.229] confirmed_by=1
+003942: pred person conf=0.73 box=[0.884, 0.302, 0.015, 0.06] confirmed_by=1
+003946: pred person conf=0.74 box=[0.799, 0.431, 0.021, 0.103] confirmed_by=2
+003946: pred person conf=0.66 box=[0.732, 0.422, 0.018, 0.087] confirmed_by=2
+003965: pred person conf=0.67 box=[0.139, 0.345, 0.013, 0.028] confirmed_by=2
+hehe_173_000002_024_00000105: pred car conf=0.75 box=[0.402, 0.805, 0.024, 0.023] confirmed_by=1
+hehe_180_000002_025_00000157: pred sign conf=0.61 box=[0.99, 0.482, 0.019, 0.123] confirmed_by=2
+hehe_193_000002_029_00000285: pred person conf=0.78 box=[0.279, 0.303, 0.017, 0.075] confirmed_by=2
+shuming_1005_00000004: pred seat conf=0.67 box=[0.594, 0.472, 0.064, 0.079] confirmed_by=2
+shuming_1005_00000004: pred seat conf=0.66 box=[0.896, 0.552, 0.076, 0.09] confirmed_by=1
+shuming_1018_00000294: pred sign conf=0.81 box=[0.919, 0.39, 0.037, 0.181] confirmed_by=1
+shuming_1064_00000087: pred light conf=0.64 box=[0.783, 0.214, 0.046, 0.334] confirmed_by=2
+shuming_1069_00000322: pred light conf=0.76 box=[0.48, 0.181, 0.044, 0.319] confirmed_by=1
+shuming_1078_00000211: pred person conf=0.71 box=[0.714, 0.405, 0.015, 0.05] confirmed_by=1
+shuming_1083_00000254: pred animal conf=0.69 box=[0.012, 0.159, 0.025, 0.091] confirmed_by=2
+shuming_465_00000030: pred light conf=0.80 box=[0.193, 0.269, 0.099, 0.523] confirmed_by=2
+shuming_466_00000062: pred light conf=0.79 box=[0.192, 0.271, 0.1, 0.526] confirmed_by=2
+shuming_542_00000221: pred sign conf=0.69 box=[0.234, 0.053, 0.026, 0.05] confirmed_by=2
+shuming_765_00000301: pred light conf=0.65 box=[0.51, 0.141, 0.024, 0.177] confirmed_by=2
+shuming_770_00000007: pred boat conf=0.77 box=[0.296, 0.242, 0.03, 0.012] confirmed_by=2
+shuming_774_00000273: pred bicycle conf=0.86 box=[0.666, 0.937, 0.164, 0.126] confirmed_by=2
+shuming_78_00000046: pred car conf=0.80 box=[0.819, 0.302, 0.073, 0.087] confirmed_by=1
+shuming_793_00000117: pred sign conf=0.81 box=[0.056, 0.784, 0.013, 0.028] confirmed_by=2
+shuming_793_00000117: pred person conf=0.79 box=[0.012, 0.867, 0.024, 0.082] confirmed_by=2
+shuming_793_00000117: pred sign conf=0.74 box=[0.485, 0.762, 0.019, 0.058] confirmed_by=2
+shuming_803_00000317: pred person conf=0.68 box=[0.005, 0.214, 0.011, 0.109] confirmed_by=1
+shuming_989_00000171: pred animal conf=0.73 box=[0.666, 0.636, 0.022, 0.048] confirmed_by=2
+
+== CLASS-CONFLICT candidates ==
+00000506: GT person box=[0.651, 0.547, 0.039, 0.033] -> predicted {10: 2}
+000009_036_00000051: GT bicycle box=[0.284, 0.547, 0.014, 0.03] -> predicted {0: 3}
+000011_002_00000085: GT tricycle box=[0.692, 0.089, 0.032, 0.042] -> predicted {5: 2}
+002987: GT person box=[0.449, 0.055, 0.014, 0.063] -> predicted {5: 2}
+003452: GT animal box=[0.699, 0.534, 0.026, 0.095] -> predicted {0: 3}
+
+== LOOSE candidates ==
+00000038: GT light box=[0.519, 0.506, 0.041, 0.328] meanIoU=0.54
+00000038: GT light box=[0.752, 0.517, 0.033, 0.2] meanIoU=0.53
+00000072: GT light box=[0.516, 0.506, 0.039, 0.311] meanIoU=0.60
+00000106: GT light box=[0.746, 0.504, 0.036, 0.219] meanIoU=0.53
+00000118: GT light box=[0.746, 0.512, 0.036, 0.219] meanIoU=0.53
+00000460: GT uav box=[0.327, 0.394, 0.042, 0.044] meanIoU=0.56
+000004_009_00000001: GT person box=[0.253, 0.368, 0.01, 0.022] meanIoU=0.54
+00000592: GT uav box=[0.668, 0.614, 0.017, 0.039] meanIoU=0.52
+000006_013_00000001: GT animal box=[0.894, 0.452, 0.012, 0.018] meanIoU=0.54
+000009_022_00000247: GT animal box=[0.431, 0.54, 0.014, 0.022] meanIoU=0.59
+000010_008_00000102: GT person box=[0.233, 0.44, 0.012, 0.055] meanIoU=0.59
+000014_002_00000067: GT person box=[0.693, 0.367, 0.015, 0.109] meanIoU=0.60
+000014_026_00000127: GT person box=[0.626, 0.473, 0.152, 0.498] meanIoU=0.54
+000014_047_00000139: GT person box=[0.76, 0.595, 0.019, 0.046] meanIoU=0.60
+000014_062_00000001: GT sign box=[0.671, 0.688, 0.018, 0.013] meanIoU=0.60
+000016_027_00000281: GT person box=[0.63, 0.363, 0.031, 0.068] meanIoU=0.59
+000016_043_suppl_00000292: GT person box=[0.466, 0.442, 0.016, 0.019] meanIoU=0.57
+000016_044_00000085: GT car box=[0.983, 0.746, 0.035, 0.109] meanIoU=0.54
+000021_001_00000265: GT car box=[0.59, 0.656, 0.014, 0.019] meanIoU=0.57
+000042: GT person box=[0.992, 0.341, 0.07, 0.148] meanIoU=0.58
+000042: GT bicycle box=[0.345, 0.332, 0.014, 0.034] meanIoU=0.58
+000042: GT bicycle box=[0.489, 0.312, 0.013, 0.037] meanIoU=0.54
+000045: GT person box=[0.998, 0.27, 0.018, 0.072] meanIoU=0.52
+000644: GT person box=[0.409, 0.662, 0.006, 0.025] meanIoU=0.55
+001168: GT car box=[0.01, 0.785, 0.059, 0.081] meanIoU=0.58
+001291: GT animal box=[0.832, 0.513, 0.017, 0.017] meanIoU=0.58
+001443: GT animal box=[0.606, 0.433, 0.042, 0.097] meanIoU=0.57
+001835: GT car box=[0.011, 0.677, 0.022, 0.044] meanIoU=0.60
+001924: GT car box=[0.338, 0.684, 0.021, 0.03] meanIoU=0.60
+001960: GT car box=[0.385, 0.724, 0.03, 0.03] meanIoU=0.57
+002029: GT car box=[0.628, 0.726, 0.036, 0.028] meanIoU=0.55
+002041: GT car box=[0.675, 0.63, 0.044, 0.039] meanIoU=0.60
+002102: GT light box=[0.388, 0.07, 0.022, 0.135] meanIoU=0.56
+002158: GT animal box=[0.485, 0.58, 0.026, 0.063] meanIoU=0.56
+002331: GT animal box=[0.084, 0.326, 0.011, 0.018] meanIoU=0.58
+002331: GT animal box=[0.258, 0.377, 0.009, 0.021] meanIoU=0.59
+002440: GT garbage can box=[0.88, 0.297, 0.02, 0.032] meanIoU=0.53
+002576: GT person box=[0.434, 0.212, 0.006, 0.036] meanIoU=0.55
+002576: GT light box=[0.553, 0.183, 0.03, 0.061] meanIoU=0.54
+002592: GT person box=[0.448, 0.625, 0.03, 0.119] meanIoU=0.57
+002604: GT person box=[0.38, 0.667, 0.02, 0.143] meanIoU=0.59
+002625: GT person box=[0.584, 0.439, 0.017, 0.072] meanIoU=0.53
+002630: GT person box=[0.054, 0.652, 0.012, 0.042] meanIoU=0.59
+002630: GT person box=[0.166, 0.66, 0.037, 0.161] meanIoU=0.57
+002690: GT light box=[0.223, 0.623, 0.017, 0.044] meanIoU=0.58
+002692: GT person box=[0.544, 0.5, 0.02, 0.074] meanIoU=0.59
+002707: GT light box=[0.232, 0.326, 0.067, 0.653] meanIoU=0.55
+002709: GT sign box=[0.696, 0.507, 0.013, 0.038] meanIoU=0.55
+002709: GT person box=[0.048, 0.684, 0.018, 0.045] meanIoU=0.59
+002709: GT person box=[0.075, 0.685, 0.012, 0.057] meanIoU=0.57
+002750: GT person box=[0.215, 0.397, 0.018, 0.072] meanIoU=0.59
+003019: GT person box=[0.453, 0.421, 0.108, 0.491] meanIoU=0.58
+003160: GT animal box=[0.696, 0.403, 0.04, 0.178] meanIoU=0.55
+003269: GT animal box=[0.936, 0.45, 0.01, 0.021] meanIoU=0.60
+003455: GT animal box=[0.578, 0.402, 0.019, 0.022] meanIoU=0.55
+003574: GT person box=[0.989, 0.5, 0.02, 0.178] meanIoU=0.52
+003679: GT person box=[0.996, 0.312, 0.022, 0.127] meanIoU=0.57
+003731: GT person box=[0.072, 0.659, 0.016, 0.029] meanIoU=0.56
+003955: GT person box=[0.524, 0.077, 0.011, 0.034] meanIoU=0.58
+003958: GT person box=[0.1, 0.217, 0.018, 0.07] meanIoU=0.55
+003974: GT person box=[0.748, 0.434, 0.012, 0.057] meanIoU=0.53
+003976: GT person box=[0.109, 0.244, 0.009, 0.035] meanIoU=0.54
+003982: GT person box=[0.2, 0.485, 0.008, 0.032] meanIoU=0.59
+003987: GT person box=[0.009, 0.149, 0.008, 0.04] meanIoU=0.53
+hehe_173_000002_024_00000105: GT person box=[0.212, 0.849, 0.016, 0.039] meanIoU=0.56
+hehe_230_000002_043_00000061: GT person box=[0.291, 0.597, 0.013, 0.034] meanIoU=0.58
+shuming_342_00000275: GT person box=[0.35, 0.674, 0.007, 0.034] meanIoU=0.58
+shuming_342_00000275: GT person box=[0.769, 0.701, 0.008, 0.053] meanIoU=0.55
+shuming_35_00000199: GT person box=[0.037, 0.392, 0.033, 0.131] meanIoU=0.52
+shuming_392_00000032: GT person box=[0.071, 0.482, 0.01, 0.043] meanIoU=0.58
+shuming_484_00000041: GT bicycle box=[0.894, 0.502, 0.015, 0.076] meanIoU=0.52
+shuming_498_00000035: GT person box=[0.363, 0.791, 0.051, 0.168] meanIoU=0.56
+shuming_612_00000323: GT animal box=[0.048, 0.649, 0.097, 0.095] meanIoU=0.52
+shuming_694_00000171: GT person box=[0.96, 0.241, 0.024, 0.144] meanIoU=0.52
